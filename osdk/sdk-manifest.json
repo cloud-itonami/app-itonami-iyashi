@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-iyashi-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiIyashi",
+  "ontologySha256": "732b50c99b332e1cdff045d2cf165ca1803b6b6abd7ce807a65d31186a1966d0",
+  "ontologyMetadataSha256": "d72c05cdfb5c3312a6caf61b70dd06d210d8f53780add4c40d3042e8b43acd3f",
+  "sdkTreeSha256": "dd1ea696d6d56266d743ea1fa999ef86c9f753e865bdf31e393bd7686cbd0909",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "93ba3978eac878dc9c28feb293aab670c39a3ec9e6b76c60e9d96ff79060b359"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d448216691d6231a8afd3604309d74a533b056b0a4d77b6fe961c97c493ece1e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d318372322466989d5350bb341f4734ce3f7717dc31d9b412fcd9c602feff50d"
+    },
+    {
+      "path": "sdk/ontology/actions/flagPhlebotomyLabReferral.ts",
+      "sha256": "f0d533812c0809ed481630030ef81d501653dd796c51594842e905233c41555c"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateChronicCareContinuity.ts",
+      "sha256": "c779acb0908925df683975bdbf5a02449d6c61ab9d5b8cd7fa78958138df5b1f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordVaccinationAdministration.ts",
+      "sha256": "89005f2dc6760632a8397bf1ebf842a20b7a3a31d0621e74042c568302e91c76"
+    },
+    {
+      "path": "sdk/ontology/actions/registerClinicalEncounter.ts",
+      "sha256": "11760883b9ceb2c98bfe4a4e6b365659a5497493c0ce90bde46db00d1174aa4d"
+    },
+    {
+      "path": "sdk/ontology/actions/renewFacilityAttestation.ts",
+      "sha256": "42289b861cd447358a971cf5bc123cb051ed11a653e164a6807f17004f602023"
+    },
+    {
+      "path": "sdk/ontology/actions/suspendProviderAttestation.ts",
+      "sha256": "01dc0554be1afa141d13aefa3034293dcd2c14088b6177c998439261c7e860b5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "8140ddf9d6d38c5b50d9e3efbb0c691769bc5739b53a763c0878763c7d1a2a07"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "821504c248c6aec7950a3cf23b8712cdac28a820f3f6e1525a1263cfc72e0207"
+    },
+    {
+      "path": "sdk/ontology/objects/ChronicCareContinuityRecord.ts",
+      "sha256": "e40ebcebd55ccb0d64a0452cb666b91086b0cecbdf3c2bd2b5397fa8588838df"
+    },
+    {
+      "path": "sdk/ontology/objects/ClinicFacilityAttestation.ts",
+      "sha256": "2419ede2132ef431df5d2d01d759a3f60b8d8ded5739bebb6867a25c6afee7ad"
+    },
+    {
+      "path": "sdk/ontology/objects/ClinicalEncounterAttestation.ts",
+      "sha256": "b1943db13c2e9aacf80ee9d8058aaed9c8be0dd35238fa603fa37bed839c99ab"
+    },
+    {
+      "path": "sdk/ontology/objects/PhlebotomyAttestation.ts",
+      "sha256": "31cfb2d0a8a0dc0bcd1bcbccd59252cd8300769bd536eb18b59f4d34303e8223"
+    },
+    {
+      "path": "sdk/ontology/objects/ProviderAttestation.ts",
+      "sha256": "e80645356081854e0e244995a4f695e5076175989fd9a57a435e4c56d3208b89"
+    },
+    {
+      "path": "sdk/ontology/objects/VaccinationAttestation.ts",
+      "sha256": "935ab88c7406d599f9c36271e49500b4fd5f86ee5ea4d83fe1d6651293dd4fe3"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
