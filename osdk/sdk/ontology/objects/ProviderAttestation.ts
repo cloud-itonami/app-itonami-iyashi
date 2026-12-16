@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ClinicalEncounterAttestation } from './ClinicalEncounterAttestation.js';
+import type { ChronicCareContinuityRecord } from './ChronicCareContinuityRecord.js';
 import type { VaccinationAttestation } from './VaccinationAttestation.js';
-import type { PhlebotomyAttestation } from './PhlebotomyAttestation.js';
+import type { ClinicFacilityAttestation } from './ClinicFacilityAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,39 +20,47 @@ import type {
 
 export namespace ProviderAttestation {
   export type PropertyKeys =
-    | 'attestationTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'credentialStatus'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'licenseNumber'
-    | 'providerName'
-    | 'scopeOfPractice'
+    | 'licenseExpiryTimestamp'
+    | 'ontologyVerificationState'
+    | 'providerLicenseNumber'
+    | 'repositoryAnchorId'
+    | 'suspensionReason'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'yearsOfService';
+    | 'validationDigest';
 
   export interface Links {
-    readonly encounterRecords: $SingleLinkAccessor<ClinicalEncounterAttestation>;
-    readonly phlebotomyRecords: $SingleLinkAccessor<PhlebotomyAttestation>;
-    readonly vaccinationRecords: $SingleLinkAccessor<VaccinationAttestation>;
+    readonly facility: $SingleLinkAccessor<ClinicFacilityAttestation>;
+    readonly provider: $SingleLinkAccessor<ClinicalEncounterAttestation>;
+    readonly providerRef2: $SingleLinkAccessor<ChronicCareContinuityRecord>;
+    readonly providerRef3: $SingleLinkAccessor<VaccinationAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CredentialStatus'
+     */
+    readonly credentialStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,27 +88,33 @@ export namespace ProviderAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'LicenseExpiryTimestamp'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly licenseExpiryTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LicenseNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly licenseNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderName'
+     *   display name: 'ProviderLicenseNumber'
      */
-    readonly providerName: $PropType['string'] | undefined;
+    readonly providerLicenseNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScopeOfPractice'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly scopeOfPractice: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuspensionReason'
+     */
+    readonly suspensionReason: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,12 +127,6 @@ export namespace ProviderAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'YearsOfService'
-     */
-    readonly yearsOfService: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -148,7 +157,7 @@ export interface ProviderAttestation extends $ObjectTypeDefinition {
     strictProps: ProviderAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProviderAttestation';
-    description: 'Lifecycle attestation for a clinical provider including credentials, scope of practice, and facility affiliations.';
+    description: 'Provider lifecycle attestation record tracking credentialing, suspension, and renewal status.';
     displayName: 'Provider Attestation';
     icon: {
       type: 'blueprint';
@@ -157,15 +166,16 @@ export interface ProviderAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      encounterRecords: $ObjectMetadata.Link<ClinicalEncounterAttestation, false>;
-      phlebotomyRecords: $ObjectMetadata.Link<PhlebotomyAttestation, false>;
-      vaccinationRecords: $ObjectMetadata.Link<VaccinationAttestation, false>;
+      facility: $ObjectMetadata.Link<ClinicFacilityAttestation, false>;
+      provider: $ObjectMetadata.Link<ClinicalEncounterAttestation, false>;
+      providerRef2: $ObjectMetadata.Link<ChronicCareContinuityRecord, false>;
+      providerRef3: $ObjectMetadata.Link<VaccinationAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,15 +184,21 @@ export interface ProviderAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CredentialStatus'
+       */
+      credentialStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +226,33 @@ export interface ProviderAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'LicenseExpiryTimestamp'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      licenseExpiryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LicenseNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      licenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderName'
+       *   display name: 'ProviderLicenseNumber'
        */
-      providerName: $PropertyDef<'string', 'nullable', 'single'>;
+      providerLicenseNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScopeOfPractice'
+       *   display name: 'RepositoryAnchorId'
        */
-      scopeOfPractice: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuspensionReason'
+       */
+      suspensionReason: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,12 +265,6 @@ export interface ProviderAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'YearsOfService'
-       */
-      yearsOfService: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.ProviderAttestation';
     status: 'ACTIVE';

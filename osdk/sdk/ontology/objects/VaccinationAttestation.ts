@@ -18,20 +18,23 @@ import type {
 export namespace VaccinationAttestation {
   export type PropertyKeys =
     | 'administrationTimestamp'
+    | 'adverseEventReported'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'doseNumber'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAdverseEventReported'
     | 'lotNumber'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'vaccineCode'
     | 'validationDigest';
 
   export interface Links {
-    readonly providerAttestations: ProviderAttestation.ObjectSet;
+    readonly vaccinations: ProviderAttestation.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +44,18 @@ export namespace VaccinationAttestation {
      *   display name: 'AdministrationTimestamp'
      */
     readonly administrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AdverseEventReported'
+     */
+    readonly adverseEventReported: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +95,21 @@ export namespace VaccinationAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsAdverseEventReported'
-     */
-    readonly isAdverseEventReported: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'LotNumber'
      */
     readonly lotNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface VaccinationAttestation extends $ObjectTypeDefinition {
     strictProps: VaccinationAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VaccinationAttestation';
-    description: 'Record of vaccination administered during a clinical encounter, linked to provider and facility attestations.';
+    description: 'Record of vaccination administration with lot tracking and provider attestation linkage.';
     displayName: 'Vaccination Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface VaccinationAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      providerAttestations: $ObjectMetadata.Link<ProviderAttestation, true>;
+      vaccinations: $ObjectMetadata.Link<ProviderAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,6 +185,18 @@ export interface VaccinationAttestation extends $ObjectTypeDefinition {
        *   display name: 'AdministrationTimestamp'
        */
       administrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AdverseEventReported'
+       */
+      adverseEventReported: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +236,21 @@ export interface VaccinationAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAdverseEventReported'
-       */
-      isAdverseEventReported: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'LotNumber'
        */
       lotNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

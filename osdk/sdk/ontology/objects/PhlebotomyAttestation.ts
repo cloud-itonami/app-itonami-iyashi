@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProviderAttestation } from './ProviderAttestation.js';
+import type { ClinicFacilityAttestation } from './ClinicFacilityAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +17,44 @@ import type {
 
 export namespace PhlebotomyAttestation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'collectionTimestamp'
     | 'createdAt'
-    | 'drawTimestamp'
-    | 'drawType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isLabReferralSent'
-    | 'specimenContainerType'
+    | 'labReferralFlagged'
+    | 'ontologyVerificationState'
+    | 'referralDestination'
+    | 'repositoryAnchorId'
+    | 'specimenType'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'volumeMl';
+    | 'validationDigest';
 
   export interface Links {
-    readonly providerAttestations: ProviderAttestation.ObjectSet;
+    readonly phlebotomyRecords: ClinicFacilityAttestation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CollectionTimestamp'
+     */
+    readonly collectionTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DrawTimestamp'
-     */
-    readonly drawTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DrawType'
-     */
-    readonly drawType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +82,33 @@ export namespace PhlebotomyAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsLabReferralSent'
+     *   display name: 'LabReferralFlagged'
      */
-    readonly isLabReferralSent: $PropType['boolean'] | undefined;
+    readonly labReferralFlagged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecimenContainerType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly specimenContainerType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReferralDestination'
+     */
+    readonly referralDestination: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpecimenType'
+     */
+    readonly specimenType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +121,6 @@ export namespace PhlebotomyAttestation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VolumeMl'
-     */
-    readonly volumeMl: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +151,7 @@ export interface PhlebotomyAttestation extends $ObjectTypeDefinition {
     strictProps: PhlebotomyAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PhlebotomyAttestation';
-    description: 'Record of blood draw or phlebotomy procedure linked to a clinical encounter and provider.';
+    description: 'Record of phlebotomy procedure with lab referral flagging capability.';
     displayName: 'Phlebotomy Attestation';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface PhlebotomyAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      providerAttestations: $ObjectMetadata.Link<ProviderAttestation, true>;
+      phlebotomyRecords: $ObjectMetadata.Link<ClinicFacilityAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +175,21 @@ export interface PhlebotomyAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CollectionTimestamp'
+       */
+      collectionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DrawTimestamp'
-       */
-      drawTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DrawType'
-       */
-      drawType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +217,33 @@ export interface PhlebotomyAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsLabReferralSent'
+       *   display name: 'LabReferralFlagged'
        */
-      isLabReferralSent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      labReferralFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecimenContainerType'
+       *   display name: 'OntologyVerificationState'
        */
-      specimenContainerType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReferralDestination'
+       */
+      referralDestination: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpecimenType'
+       */
+      specimenType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +256,6 @@ export interface PhlebotomyAttestation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VolumeMl'
-       */
-      volumeMl: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.PhlebotomyAttestation';
     status: 'ACTIVE';

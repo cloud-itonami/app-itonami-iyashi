@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerClinicalEncounter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    attestationConfirmed: {
+      displayName: 'AttestationConfirmed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,26 +65,20 @@ export namespace registerClinicalEncounter {
       nullable: false;
       type: 'string';
     };
-    facilityAttestationRef: {
-      displayName: 'FacilityAttestationRef';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isUrgent: {
-      displayName: 'IsUrgent';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    providerAttestationRef: {
-      displayName: 'ProviderAttestationRef';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,9 +98,13 @@ export namespace registerClinicalEncounter {
   };
 
   /**
-   * Create a new clinical encounter attestation with mandatory encryptedPayloadCid; rejects plaintext content fields per G2 privacy invariant.
+   * Creates a new clinical encounter attestation with encrypted PHI envelope and validation digest binding.
    */
   export interface Params {
+    readonly attestationConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -109,13 +119,11 @@ export namespace registerClinicalEncounter {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly facilityAttestationRef?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isUrgent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly providerAttestationRef?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace registerClinicalEncounter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create a new clinical encounter attestation with mandatory encryptedPayloadCid; rejects plaintext content fields per G2 privacy invariant.
+     * Creates a new clinical encounter attestation with encrypted PHI envelope and validation digest binding.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerClinicalEncounter.Params,
@@ -140,12 +148,14 @@ export namespace registerClinicalEncounter {
 }
 
 /**
- * Create a new clinical encounter attestation with mandatory encryptedPayloadCid; rejects plaintext content fields per G2 privacy invariant.
+ * Creates a new clinical encounter attestation with encrypted PHI envelope and validation digest binding.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [attestationConfirmed]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} encounterTimestamp
@@ -153,17 +163,16 @@ export namespace registerClinicalEncounter {
  * @param {ActionParam.PrimitiveType<"string">} encryptedPayloadCid
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} [facilityAttestationRef]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isUrgent]
- * @param {ActionParam.PrimitiveType<"string">} [providerAttestationRef]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerClinicalEncounter extends ActionDefinition<registerClinicalEncounter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerClinicalEncounter';
-    description: 'Create a new clinical encounter attestation with mandatory encryptedPayloadCid; rejects plaintext content fields per G2 privacy invariant.';
+    description: 'Creates a new clinical encounter attestation with encrypted PHI envelope and validation digest binding.';
     displayName: 'Register Clinical Encounter';
     modifiedEntities: {
       ClinicalEncounterAttestation: {

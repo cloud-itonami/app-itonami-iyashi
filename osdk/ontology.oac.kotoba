@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-iyashi")
   (:iri-base "https://itonami.cloud/ns/iyashi-clinical-care#")
-
-  (class :iyashi-clinical-care/ClinicalEncounterAttestation
-    (:extends [:kotoba/Resource])
-    (:implements [:iyashi-clinical-care/DomainGovernedArtifact])
-    (:primary-key :iyashi-clinical-care/entityId)
-    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/encryptedPayloadCid :iyashi-clinical-care/encounterType :iyashi-clinical-care/encounterTimestamp :iyashi-clinical-care/facilityAttestationRef :iyashi-clinical-care/providerAttestationRef :iyashi-clinical-care/isUrgent])
-    (:invariant "All PHI-bearing objectTypes (ClinicalEncounterAttestation, ChronicCareContinuityRecord) MUST carry a non-null encryptedPayloadCid; plaintext")
-    (:meaning "G2 privacy invariant enforcement layer"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :iyashi-clinical-care/ChronicCareContinuityRecord
     (:extends [:kotoba/Resource])
-    (:implements [:iyashi-clinical-care/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :iyashi-clinical-care/entityId)
-    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/encryptedPayloadCid :iyashi-clinical-care/chronicConditionCode :iyashi-clinical-care/lastReviewTimestamp :iyashi-clinical-care/nextScheduledReview :iyashi-clinical-care/continuityStatus :iyashi-clinical-care/reviewCount])
-    (:invariant "Every attestation objectType MUST have an attestationTimestamp and either an attestationExpiry or an isActive boolean; expired or suspended")
-    (:meaning "Temporal validity governance for attestations"))
+    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/encryptedPayloadCid :iyashi-clinical-care/careConditionCode :iyashi-clinical-care/continuityStatus :iyashi-clinical-care/reviewFrequencyDays :iyashi-clinical-care/lastReviewTimestamp])
+    (:invariant "clinicalEncounterAttestation and chronicCareContinuityRecord MUST carry encryptedPayloadCid; plaintext content fields are rejected at schema")
+    (:meaning "G2 privacy invariant enforcement layer"))
 
-  (class :iyashi-clinical-care/ClinicFacilityAttestation
+  (class :iyashi-clinical-care/ClinicalEncounterAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:iyashi-clinical-care/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :iyashi-clinical-care/entityId)
-    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/facilityName :iyashi-clinical-care/facilityAddress :iyashi-clinical-care/attestationTimestamp :iyashi-clinical-care/attestationExpiry :iyashi-clinical-care/isCompliant :iyashi-clinical-care/capacityTier])
-    (:invariant "Links to mitate (diagnosis), yakushi (pharma), hagukumi (daily-living), toritate, chigiri, and manabi domains MUST be expressed as explicit")
-    (:meaning "Cross-actor data boundary between L4 Care Tier siblings"))
-
-  (class :iyashi-clinical-care/ProviderAttestation
-    (:extends [:kotoba/Resource])
-    (:implements [:iyashi-clinical-care/DomainGovernedArtifact])
-    (:primary-key :iyashi-clinical-care/entityId)
-    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/providerName :iyashi-clinical-care/licenseNumber :iyashi-clinical-care/scopeOfPractice :iyashi-clinical-care/attestationTimestamp :iyashi-clinical-care/isActive :iyashi-clinical-care/yearsOfService])
-    (:invariant "A ClinicalEncounterAttestation MUST reference a ProviderAttestation whose isActive is true and whose scopeOfPractice encompasses the encount")
-    (:meaning "Scope-of-practice enforcement gate"))
+    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/encryptedPayloadCid :iyashi-clinical-care/encounterType :iyashi-clinical-care/encounterTimestamp :iyashi-clinical-care/attestationConfirmed])
+    (:invariant "validationDigest SHA-256 must match between VALIDATE_ONLY and VALIDATE_AND_EXECUTE phases before any action executes.")
+    (:meaning "Execution admission gate"))
 
   (class :iyashi-clinical-care/VaccinationAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:iyashi-clinical-care/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :iyashi-clinical-care/entityId)
-    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/vaccineCode :iyashi-clinical-care/administrationTimestamp :iyashi-clinical-care/doseNumber :iyashi-clinical-care/lotNumber :iyashi-clinical-care/isAdverseEventReported])
-    (:invariant "ChronicCareContinuityRecord.nextScheduledReview MUST be a future timestamp relative to lastReviewTimestamp; reviewCount increments monotonic")
-    (:meaning "Chronic care review scheduling invariant"))
+    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/vaccineCode :iyashi-clinical-care/lotNumber :iyashi-clinical-care/administrationTimestamp :iyashi-clinical-care/doseNumber :iyashi-clinical-care/adverseEventReported])
+    (:invariant "egressPermitted MUST be false for any objectType carrying PHI-adjacent properties unless explicitly authorized by facility attestation.")
+    (:meaning "Green-Cross ADR-2608130100 data boundary control"))
 
   (class :iyashi-clinical-care/PhlebotomyAttestation
     (:extends [:kotoba/Resource])
-    (:implements [:iyashi-clinical-care/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :iyashi-clinical-care/entityId)
-    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/drawType :iyashi-clinical-care/drawTimestamp :iyashi-clinical-care/volumeMl :iyashi-clinical-care/specimenContainerType :iyashi-clinical-care/isLabReferralSent])
+    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/specimenType :iyashi-clinical-care/collectionTimestamp :iyashi-clinical-care/labReferralFlagged :iyashi-clinical-care/referralDestination])
+    (:invariant "credentialStatus transitions are restricted: active→suspended, suspended→active (only via renewal), expired→pending-renewal, pending-renewal")
+    (:meaning "Credentialing state machine"))
+
+  (class :iyashi-clinical-care/ProviderAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iyashi-clinical-care/entityId)
+    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/providerLicenseNumber :iyashi-clinical-care/credentialStatus :iyashi-clinical-care/licenseExpiryTimestamp :iyashi-clinical-care/suspensionReason])
+    (:invariant "iyashi records MUST reference L4 siblings (yakushi, mitate, hagukumi) via cross-actor data linkage when referral or co-management is indicat")
+    (:meaning "L4 Care Tier sibling coordination"))
+
+  (class :iyashi-clinical-care/ClinicFacilityAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :iyashi-clinical-care/entityId)
+    (:required [:iyashi-clinical-care/entityId :iyashi-clinical-care/facilityName :iyashi-clinical-care/facilityType :iyashi-clinical-care/standardsComplianceScore :iyashi-clinical-care/lastRenewalTimestamp :iyashi-clinical-care/renewalRequired])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Record of blood draw or phlebotomy procedure linked to a clinical encounter and provider."))
+    (:meaning "Facility standards attestation for community-clinic-model primary care sites."))
 
-  (relation :iyashi-clinical-care/encounterAtFacility
-    (:from :iyashi-clinical-care/ClinicalEncounterAttestation)
-    (:to :iyashi-clinical-care/ClinicFacilityAttestation)
-    (:foreign-key :iyashi-clinical-care/entityId))
-
-  (relation :iyashi-clinical-care/encounterByProvider
+  (relation :iyashi-clinical-care/encounterBelongsToProvider
     (:from :iyashi-clinical-care/ClinicalEncounterAttestation)
     (:to :iyashi-clinical-care/ProviderAttestation)
     (:foreign-key :iyashi-clinical-care/entityId))
 
-  (relation :iyashi-clinical-care/chronicCareEncounters
+  (relation :iyashi-clinical-care/chronicCareManagedByProvider
     (:from :iyashi-clinical-care/ChronicCareContinuityRecord)
-    (:to :iyashi-clinical-care/ClinicalEncounterAttestation)
+    (:to :iyashi-clinical-care/ProviderAttestation)
     (:foreign-key :iyashi-clinical-care/entityId))
 
-  (relation :iyashi-clinical-care/vaccinationByProvider
+  (relation :iyashi-clinical-care/vaccinationAdministeredByProvider
     (:from :iyashi-clinical-care/VaccinationAttestation)
     (:to :iyashi-clinical-care/ProviderAttestation)
     (:foreign-key :iyashi-clinical-care/entityId))
 
-  (relation :iyashi-clinical-care/phlebotomyByProvider
+  (relation :iyashi-clinical-care/phlebotomyPerformedAtFacility
     (:from :iyashi-clinical-care/PhlebotomyAttestation)
+    (:to :iyashi-clinical-care/ClinicFacilityAttestation)
+    (:foreign-key :iyashi-clinical-care/entityId))
+
+  (relation :iyashi-clinical-care/facilityAccreditsProvider
+    (:from :iyashi-clinical-care/ClinicFacilityAttestation)
     (:to :iyashi-clinical-care/ProviderAttestation)
     (:foreign-key :iyashi-clinical-care/entityId))
+
+  (cross-relation :iyashi-clinical-care/iyashiClinicalCareToRepositoryAnchor
+    (:from :iyashi-clinical-care/ChronicCareContinuityRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :iyashi-clinical-care/repositoryAnchorId))
+
+  (cross-relation :iyashi-clinical-care/iyashiClinicalCareToCanonicalParent
+    (:from :iyashi-clinical-care/ChronicCareContinuityRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :iyashi-clinical-care/canonicalTargetId))
 
   (action :iyashi-clinical-care/register-clinical-encounter
     (:target :iyashi-clinical-care/ClinicalEncounterAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new clinical encounter attestation with mandatory encryptedPayloadCid; rejects plaintext content fields per G2 privacy invariant."))
+    (:meaning "Creates a new clinical encounter attestation with encrypted PHI envelope and validation digest binding."))
 
   (action :iyashi-clinical-care/initiate-chronic-care-continuity
     (:target :iyashi-clinical-care/ChronicCareContinuityRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Open a new chronic care continuity record for a patient condition, establishing the longitudinal review schedule."))
-
-  (action :iyashi-clinical-care/renew-facility-attestation
-    (:target :iyashi-clinical-care/ClinicFacilityAttestation)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Re-validate and extend the expiry timestamp of a clinic facility attestation after compliance review."))
-
-  (action :iyashi-clinical-care/suspend-provider-attestation
-    (:target :iyashi-clinical-care/ProviderAttestation)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Set isActive to false on a provider attestation, halting authorization for new clinical encounters."))
+    (:meaning "Opens a new chronic care continuity record with encrypted payload and review frequency scheduling."))
 
   (action :iyashi-clinical-care/record-vaccination-administration
     (:target :iyashi-clinical-care/VaccinationAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Log a vaccine administration event with dose tracking and lot traceability."))
+    (:meaning "Logs a vaccination event with lot tracking, dose numbering, and adverse event flag."))
 
   (action :iyashi-clinical-care/flag-phlebotomy-lab-referral
     (:target :iyashi-clinical-care/PhlebotomyAttestation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a phlebotomy specimen as referred to the mitate (diagnosis) care tier for laboratory processing."))
+    (:meaning "Marks a phlebotomy specimen for referral to a diagnostic lab or facility."))
+
+  (action :iyashi-clinical-care/renew-facility-attestation
+    (:target :iyashi-clinical-care/ClinicFacilityAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Renews a clinic facility standards attestation and resets the renewal-required flag."))
+
+  (action :iyashi-clinical-care/suspend-provider-attestation
+    (:target :iyashi-clinical-care/ProviderAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Suspends a provider credential with reason code and sets egress posture to false."))
 
 )

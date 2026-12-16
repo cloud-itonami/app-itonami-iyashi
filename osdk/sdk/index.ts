@@ -15,6 +15,8 @@ export {
   ChronicCareContinuityRecord,
   ClinicalEncounterAttestation,
   ClinicFacilityAttestation,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PhlebotomyAttestation,
   ProviderAttestation,
   VaccinationAttestation,

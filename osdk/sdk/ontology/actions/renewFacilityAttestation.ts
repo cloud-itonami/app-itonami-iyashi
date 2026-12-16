@@ -11,20 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace renewFacilityAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationExpiry: {
-      displayName: 'AttestationExpiry';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    attestationTimestamp: {
-      displayName: 'AttestationTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    capacityTier: {
-      displayName: 'CapacityTier';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -53,14 +41,14 @@ export namespace renewFacilityAttestation {
       nullable: false;
       type: 'string';
     };
-    facilityAddress: {
-      displayName: 'FacilityAddress';
+    facilityName: {
+      displayName: 'FacilityName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    facilityName: {
-      displayName: 'FacilityName';
+    facilityType: {
+      displayName: 'FacilityType';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -71,11 +59,35 @@ export namespace renewFacilityAttestation {
       nullable: false;
       type: 'string';
     };
-    isCompliant: {
-      displayName: 'IsCompliant';
+    lastRenewalTimestamp: {
+      displayName: 'LastRenewalTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    renewalRequired: {
+      displayName: 'RenewalRequired';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    standardsComplianceScore: {
+      displayName: 'StandardsComplianceScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +104,10 @@ export namespace renewFacilityAttestation {
   };
 
   /**
-   * Re-validate and extend the expiry timestamp of a clinic facility attestation after compliance review.
+   * Renews a clinic facility standards attestation and resets the renewal-required flag.
    */
   export interface Params {
-    readonly attestationExpiry?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly attestationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly capacityTier?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +117,21 @@ export namespace renewFacilityAttestation {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly facilityAddress: ActionParam.PrimitiveType<'string'>;
-
     readonly facilityName: ActionParam.PrimitiveType<'string'>;
+
+    readonly facilityType: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lastRenewalTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly renewalRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly standardsComplianceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace renewFacilityAttestation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Re-validate and extend the expiry timestamp of a clinic facility attestation after compliance review.
+     * Renews a clinic facility standards attestation and resets the renewal-required flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: renewFacilityAttestation.Params,
@@ -140,30 +156,32 @@ export namespace renewFacilityAttestation {
 }
 
 /**
- * Re-validate and extend the expiry timestamp of a clinic facility attestation after compliance review.
+ * Renews a clinic facility standards attestation and resets the renewal-required flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestationExpiry]
- * @param {ActionParam.PrimitiveType<"timestamp">} attestationTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [capacityTier]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} facilityAddress
  * @param {ActionParam.PrimitiveType<"string">} facilityName
+ * @param {ActionParam.PrimitiveType<"string">} facilityType
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompliant]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastRenewalTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [renewalRequired]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} standardsComplianceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface renewFacilityAttestation extends ActionDefinition<renewFacilityAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'renewFacilityAttestation';
-    description: 'Re-validate and extend the expiry timestamp of a clinic facility attestation after compliance review.';
+    description: 'Renews a clinic facility standards attestation and resets the renewal-required flag.';
     displayName: 'Renew Facility Attestation';
     modifiedEntities: {
       ClinicFacilityAttestation: {
