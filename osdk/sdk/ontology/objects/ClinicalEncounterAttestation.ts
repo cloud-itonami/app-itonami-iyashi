@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ClinicFacilityAttestation } from './ClinicFacilityAttestation.js';
 import type { ProviderAttestation } from './ProviderAttestation.js';
-import type { ChronicCareContinuityRecord } from './ChronicCareContinuityRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +17,8 @@ import type {
 
 export namespace ClinicalEncounterAttestation {
   export type PropertyKeys =
+    | 'attestationConfirmed'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'encounterTimestamp'
@@ -26,20 +26,29 @@ export namespace ClinicalEncounterAttestation {
     | 'encryptedPayloadCid'
     | 'entityId'
     | 'executionMode'
-    | 'facilityAttestationRef'
     | 'governanceStatus'
-    | 'isUrgent'
-    | 'providerAttestationRef'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly chronicCareRecords: $SingleLinkAccessor<ChronicCareContinuityRecord>;
-    readonly facilityAttestations: ClinicFacilityAttestation.ObjectSet;
-    readonly providerAttestations: ProviderAttestation.ObjectSet;
+    readonly encounters: ProviderAttestation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AttestationConfirmed'
+     */
+    readonly attestationConfirmed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +94,21 @@ export namespace ClinicalEncounterAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityAttestationRef'
-     */
-    readonly facilityAttestationRef: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUrgent'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUrgent: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProviderAttestationRef'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly providerAttestationRef: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +151,7 @@ export interface ClinicalEncounterAttestation extends $ObjectTypeDefinition {
     strictProps: ClinicalEncounterAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClinicalEncounterAttestation';
-    description: 'Encrypted PHI envelope recording a clinical encounter event with mandatory encryptedPayloadCid per G2 privacy invariant.';
+    description: 'Attestation record for a clinical encounter with encrypted PHI payload and provider linkage.';
     displayName: 'Clinical Encounter Attestation';
     icon: {
       type: 'blueprint';
@@ -157,20 +160,30 @@ export interface ClinicalEncounterAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      chronicCareRecords: $ObjectMetadata.Link<ChronicCareContinuityRecord, false>;
-      facilityAttestations: $ObjectMetadata.Link<ClinicFacilityAttestation, true>;
-      providerAttestations: $ObjectMetadata.Link<ProviderAttestation, true>;
+      encounters: $ObjectMetadata.Link<ProviderAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AttestationConfirmed'
+       */
+      attestationConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +229,21 @@ export interface ClinicalEncounterAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityAttestationRef'
-       */
-      facilityAttestationRef: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUrgent'
+       *   display name: 'OntologyVerificationState'
        */
-      isUrgent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProviderAttestationRef'
+       *   display name: 'RepositoryAnchorId'
        */
-      providerAttestationRef: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

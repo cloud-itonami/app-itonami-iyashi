@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace suspendProviderAttestation {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationTimestamp: {
-      displayName: 'AttestationTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    credentialStatus: {
+      displayName: 'CredentialStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,28 +53,34 @@ export namespace suspendProviderAttestation {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    licenseExpiryTimestamp: {
+      displayName: 'LicenseExpiryTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    licenseNumber: {
-      displayName: 'LicenseNumber';
+    providerLicenseNumber: {
+      displayName: 'ProviderLicenseNumber';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    providerName: {
-      displayName: 'ProviderName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    scopeOfPractice: {
-      displayName: 'ScopeOfPractice';
+    suspensionReason: {
+      displayName: 'SuspensionReason';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,21 +95,17 @@ export namespace suspendProviderAttestation {
       nullable: false;
       type: 'string';
     };
-    yearsOfService: {
-      displayName: 'YearsOfService';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Set isActive to false on a provider attestation, halting authorization for new clinical encounters.
+   * Suspends a provider credential with reason code and sets egress posture to false.
    */
   export interface Params {
-    readonly attestationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly credentialStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,25 +115,25 @@ export namespace suspendProviderAttestation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly licenseExpiryTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly licenseNumber: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly providerName: ActionParam.PrimitiveType<'string'>;
+    readonly providerLicenseNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly scopeOfPractice: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly suspensionReason?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly yearsOfService?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set isActive to false on a provider attestation, halting authorization for new clinical encounters.
+     * Suspends a provider credential with reason code and sets egress posture to false.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: suspendProviderAttestation.Params,
@@ -140,30 +148,31 @@ export namespace suspendProviderAttestation {
 }
 
 /**
- * Set isActive to false on a provider attestation, halting authorization for new clinical encounters.
+ * Suspends a provider credential with reason code and sets egress posture to false.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [attestationTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} credentialStatus
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} licenseNumber
- * @param {ActionParam.PrimitiveType<"string">} providerName
- * @param {ActionParam.PrimitiveType<"string">} scopeOfPractice
+ * @param {ActionParam.PrimitiveType<"timestamp">} licenseExpiryTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} providerLicenseNumber
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [suspensionReason]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [yearsOfService]
  */
 export interface suspendProviderAttestation extends ActionDefinition<suspendProviderAttestation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'suspendProviderAttestation';
-    description: 'Set isActive to false on a provider attestation, halting authorization for new clinical encounters.';
+    description: 'Suspends a provider credential with reason code and sets egress posture to false.';
     displayName: 'Suspend Provider Attestation';
     modifiedEntities: {
       ProviderAttestation: {

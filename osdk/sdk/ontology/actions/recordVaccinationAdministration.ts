@@ -17,6 +17,18 @@ export namespace recordVaccinationAdministration {
       nullable: false;
       type: 'timestamp';
     };
+    adverseEventReported: {
+      displayName: 'AdverseEventReported';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -26,7 +38,7 @@ export namespace recordVaccinationAdministration {
     doseNumber: {
       displayName: 'DoseNumber';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
     };
     egressPermitted: {
@@ -53,14 +65,20 @@ export namespace recordVaccinationAdministration {
       nullable: false;
       type: 'string';
     };
-    isAdverseEventReported: {
-      displayName: 'IsAdverseEventReported';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     lotNumber: {
       displayName: 'LotNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,14 +104,18 @@ export namespace recordVaccinationAdministration {
   };
 
   /**
-   * Log a vaccine administration event with dose tracking and lot traceability.
+   * Logs a vaccination event with lot tracking, dose numbering, and adverse event flag.
    */
   export interface Params {
     readonly administrationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly adverseEventReported?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly doseNumber: ActionParam.PrimitiveType<'integer'>;
+    readonly doseNumber?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,9 +125,11 @@ export namespace recordVaccinationAdministration {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAdverseEventReported?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly lotNumber: ActionParam.PrimitiveType<'string'>;
 
-    readonly lotNumber?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordVaccinationAdministration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log a vaccine administration event with dose tracking and lot traceability.
+     * Logs a vaccination event with lot tracking, dose numbering, and adverse event flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordVaccinationAdministration.Params,
@@ -132,21 +156,24 @@ export namespace recordVaccinationAdministration {
 }
 
 /**
- * Log a vaccine administration event with dose tracking and lot traceability.
+ * Logs a vaccination event with lot tracking, dose numbering, and adverse event flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} administrationTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [adverseEventReported]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} doseNumber
+ * @param {ActionParam.PrimitiveType<"integer">} [doseNumber]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isAdverseEventReported]
- * @param {ActionParam.PrimitiveType<"string">} [lotNumber]
+ * @param {ActionParam.PrimitiveType<"string">} lotNumber
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} vaccineCode
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +181,7 @@ export namespace recordVaccinationAdministration {
 export interface recordVaccinationAdministration extends ActionDefinition<recordVaccinationAdministration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordVaccinationAdministration';
-    description: 'Log a vaccine administration event with dose tracking and lot traceability.';
+    description: 'Logs a vaccination event with lot tracking, dose numbering, and adverse event flag.';
     displayName: 'Record Vaccination Administration';
     modifiedEntities: {
       VaccinationAttestation: {

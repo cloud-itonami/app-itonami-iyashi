@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ClinicalEncounterAttestation } from './ClinicalEncounterAttestation.js';
+import type { PhlebotomyAttestation } from './PhlebotomyAttestation.js';
+import type { ProviderAttestation } from './ProviderAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +18,34 @@ import type {
 
 export namespace ClinicFacilityAttestation {
   export type PropertyKeys =
-    | 'attestationExpiry'
-    | 'attestationTimestamp'
-    | 'capacityTier'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'facilityAddress'
     | 'facilityName'
+    | 'facilityType'
     | 'governanceStatus'
-    | 'isCompliant'
+    | 'lastRenewalTimestamp'
+    | 'ontologyVerificationState'
+    | 'renewalRequired'
+    | 'repositoryAnchorId'
+    | 'standardsComplianceScore'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly encounterRecords: $SingleLinkAccessor<ClinicalEncounterAttestation>;
+    readonly accreditedProviders: ProviderAttestation.ObjectSet;
+    readonly facility: $SingleLinkAccessor<PhlebotomyAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationExpiry'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationExpiry: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AttestationTimestamp'
-     */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CapacityTier'
-     */
-    readonly capacityTier: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +73,15 @@ export namespace ClinicFacilityAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'FacilityAddress'
-     */
-    readonly facilityAddress: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'FacilityName'
      */
     readonly facilityName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FacilityType'
+     */
+    readonly facilityType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,9 +91,33 @@ export namespace ClinicFacilityAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'LastRenewalTimestamp'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly lastRenewalTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenewalRequired'
+     */
+    readonly renewalRequired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StandardsComplianceScore'
+     */
+    readonly standardsComplianceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface ClinicFacilityAttestation extends $ObjectTypeDefinition {
     strictProps: ClinicFacilityAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClinicFacilityAttestation';
-    description: 'Attestation record verifying that a community-clinic facility meets religious-corp clinical care standards.';
+    description: 'Facility standards attestation for community-clinic-model primary care sites.';
     displayName: 'Clinic Facility Attestation';
     icon: {
       type: 'blueprint';
@@ -153,13 +169,14 @@ export interface ClinicFacilityAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      encounterRecords: $ObjectMetadata.Link<ClinicalEncounterAttestation, false>;
+      accreditedProviders: $ObjectMetadata.Link<ProviderAttestation, true>;
+      facility: $ObjectMetadata.Link<PhlebotomyAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,21 +185,9 @@ export interface ClinicFacilityAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationExpiry'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationExpiry: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AttestationTimestamp'
-       */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CapacityTier'
-       */
-      capacityTier: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +215,15 @@ export interface ClinicFacilityAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FacilityAddress'
-       */
-      facilityAddress: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'FacilityName'
        */
       facilityName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FacilityType'
+       */
+      facilityType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,9 +233,33 @@ export interface ClinicFacilityAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'LastRenewalTimestamp'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastRenewalTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenewalRequired'
+       */
+      renewalRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StandardsComplianceScore'
+       */
+      standardsComplianceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

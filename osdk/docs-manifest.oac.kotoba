@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-iyashi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.iyashiclinicalcare.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-iyashi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 7968)
+    (:md/sha256 "f9a27aaef16b13437d7e10642daef3151694d581f63424abe37b23c877838e83"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7185)
+    (:md/sha256 "cafee31361322e9e2c05186cd1ae4a80db49e197ab1e1936f57f891e8854d9b2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "lex/README.md")
+    (:md/role :readme)
+    (:md/bytes 3095)
+    (:md/sha256 "df9b034173a906eb14bce16b69a37662000b7e33160039c49fb32a72e1c98267"))
+
+)

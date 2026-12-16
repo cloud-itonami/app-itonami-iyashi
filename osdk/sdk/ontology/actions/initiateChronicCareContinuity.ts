@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateChronicCareContinuity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chronicConditionCode: {
-      displayName: 'ChronicConditionCode';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    careConditionCode: {
+      displayName: 'CareConditionCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -20,7 +26,7 @@ export namespace initiateChronicCareContinuity {
     continuityStatus: {
       displayName: 'ContinuityStatus';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -62,17 +68,23 @@ export namespace initiateChronicCareContinuity {
     lastReviewTimestamp: {
       displayName: 'LastReviewTimestamp';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    nextScheduledReview: {
-      displayName: 'NextScheduledReview';
-      multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    reviewCount: {
-      displayName: 'ReviewCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewFrequencyDays: {
+      displayName: 'ReviewFrequencyDays';
       multiplicity: false;
       nullable: true;
       type: 'integer';
@@ -92,12 +104,14 @@ export namespace initiateChronicCareContinuity {
   };
 
   /**
-   * Open a new chronic care continuity record for a patient condition, establishing the longitudinal review schedule.
+   * Opens a new chronic care continuity record with encrypted payload and review frequency scheduling.
    */
   export interface Params {
-    readonly chronicConditionCode: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly continuityStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly careConditionCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly continuityStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,11 +125,13 @@ export namespace initiateChronicCareContinuity {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastReviewTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly lastReviewTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly nextScheduledReview?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewFrequencyDays?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace initiateChronicCareContinuity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Open a new chronic care continuity record for a patient condition, establishing the longitudinal review schedule.
+     * Opens a new chronic care continuity record with encrypted payload and review frequency scheduling.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateChronicCareContinuity.Params,
@@ -140,30 +156,32 @@ export namespace initiateChronicCareContinuity {
 }
 
 /**
- * Open a new chronic care continuity record for a patient condition, establishing the longitudinal review schedule.
+ * Opens a new chronic care continuity record with encrypted payload and review frequency scheduling.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} chronicConditionCode
- * @param {ActionParam.PrimitiveType<"string">} [continuityStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} careConditionCode
+ * @param {ActionParam.PrimitiveType<"string">} continuityStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} encryptedPayloadCid
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} lastReviewTimestamp
- * @param {ActionParam.PrimitiveType<"timestamp">} [nextScheduledReview]
- * @param {ActionParam.PrimitiveType<"integer">} [reviewCount]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastReviewTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [reviewFrequencyDays]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateChronicCareContinuity extends ActionDefinition<initiateChronicCareContinuity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateChronicCareContinuity';
-    description: 'Open a new chronic care continuity record for a patient condition, establishing the longitudinal review schedule.';
+    description: 'Opens a new chronic care continuity record with encrypted payload and review frequency scheduling.';
     displayName: 'Initiate Chronic Care Continuity';
     modifiedEntities: {
       ChronicCareContinuityRecord: {

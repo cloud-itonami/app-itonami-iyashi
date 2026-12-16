@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagPhlebotomyLabReferral {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    collectionTimestamp: {
+      displayName: 'CollectionTimestamp';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    drawTimestamp: {
-      displayName: 'DrawTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    drawType: {
-      displayName: 'DrawType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,16 +53,34 @@ export namespace flagPhlebotomyLabReferral {
       nullable: false;
       type: 'string';
     };
-    isLabReferralSent: {
-      displayName: 'IsLabReferralSent';
+    labReferralFlagged: {
+      displayName: 'LabReferralFlagged';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    specimenContainerType: {
-      displayName: 'SpecimenContainerType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    referralDestination: {
+      displayName: 'ReferralDestination';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    specimenType: {
+      displayName: 'SpecimenType';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -77,23 +95,17 @@ export namespace flagPhlebotomyLabReferral {
       nullable: false;
       type: 'string';
     };
-    volumeMl: {
-      displayName: 'VolumeMl';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
   };
 
   /**
-   * Mark a phlebotomy specimen as referred to the mitate (diagnosis) care tier for laboratory processing.
+   * Marks a phlebotomy specimen for referral to a diagnostic lab or facility.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly collectionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly drawTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly drawType: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,21 +115,25 @@ export namespace flagPhlebotomyLabReferral {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isLabReferralSent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly labReferralFlagged: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly specimenContainerType?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly referralDestination?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly specimenType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly volumeMl: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a phlebotomy specimen as referred to the mitate (diagnosis) care tier for laboratory processing.
+     * Marks a phlebotomy specimen for referral to a diagnostic lab or facility.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagPhlebotomyLabReferral.Params,
@@ -132,29 +148,31 @@ export namespace flagPhlebotomyLabReferral {
 }
 
 /**
- * Mark a phlebotomy specimen as referred to the mitate (diagnosis) care tier for laboratory processing.
+ * Marks a phlebotomy specimen for referral to a diagnostic lab or facility.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} collectionTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} drawTimestamp
- * @param {ActionParam.PrimitiveType<"string">} drawType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isLabReferralSent]
- * @param {ActionParam.PrimitiveType<"string">} [specimenContainerType]
+ * @param {ActionParam.PrimitiveType<"boolean">} labReferralFlagged
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [referralDestination]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} specimenType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} volumeMl
  */
 export interface flagPhlebotomyLabReferral extends ActionDefinition<flagPhlebotomyLabReferral.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagPhlebotomyLabReferral';
-    description: 'Mark a phlebotomy specimen as referred to the mitate (diagnosis) care tier for laboratory processing.';
+    description: 'Marks a phlebotomy specimen for referral to a diagnostic lab or facility.';
     displayName: 'Flag Phlebotomy Lab Referral';
     modifiedEntities: {
       PhlebotomyAttestation: {

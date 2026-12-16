@@ -2,7 +2,7 @@
   "actionTypes": {
     "flag-phlebotomy-lab-referral": {
       "apiName": "flag-phlebotomy-lab-referral",
-      "description": "Mark a phlebotomy specimen as referred to the mitate (diagnosis) care tier for laboratory processing.",
+      "description": "Marks a phlebotomy specimen for referral to a diagnostic lab or facility.",
       "displayName": "Flag Phlebotomy Lab Referral",
       "operations": [
         {
@@ -11,30 +11,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "collectionTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CollectionTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "drawTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DrawTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "drawType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DrawType",
           "required": true,
           "typeClasses": []
         },
@@ -118,22 +118,49 @@
             }
           }
         },
-        "isLabReferralSent": {
+        "labReferralFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsLabReferralSent",
-          "required": false,
+          "displayName": "LabReferralFlagged",
+          "required": true,
           "typeClasses": []
         },
-        "specimenContainerType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SpecimenContainerType",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "referralDestination": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReferralDestination",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "specimenType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpecimenType",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -153,15 +180,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "volumeMl": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "VolumeMl",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.flag-phlebotomy-lab-referral",
@@ -169,7 +187,7 @@
     },
     "initiate-chronic-care-continuity": {
       "apiName": "initiate-chronic-care-continuity",
-      "description": "Open a new chronic care continuity record for a patient condition, establishing the longitudinal review schedule.",
+      "description": "Opens a new chronic care continuity record with encrypted payload and review frequency scheduling.",
       "displayName": "Initiate Chronic Care Continuity",
       "operations": [
         {
@@ -178,12 +196,21 @@
         }
       ],
       "parameters": {
-        "chronicConditionCode": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChronicConditionCode",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "careConditionCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CareConditionCode",
           "required": true,
           "typeClasses": []
         },
@@ -193,7 +220,7 @@
           },
           "description": "",
           "displayName": "ContinuityStatus",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -300,24 +327,33 @@
           },
           "description": "",
           "displayName": "LastReviewTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "nextScheduledReview": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "NextScheduledReview",
           "required": false,
           "typeClasses": []
         },
-        "reviewCount": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "reviewFrequencyDays": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ReviewCount",
+          "displayName": "ReviewFrequencyDays",
           "required": false,
           "typeClasses": []
         },
@@ -345,7 +381,7 @@
     },
     "record-vaccination-administration": {
       "apiName": "record-vaccination-administration",
-      "description": "Log a vaccine administration event with dose tracking and lot traceability.",
+      "description": "Logs a vaccination event with lot tracking, dose numbering, and adverse event flag.",
       "displayName": "Record Vaccination Administration",
       "operations": [
         {
@@ -363,6 +399,24 @@
           "required": true,
           "typeClasses": []
         },
+        "adverseEventReported": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AdverseEventReported",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -378,7 +432,7 @@
           },
           "description": "",
           "displayName": "DoseNumber",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -461,21 +515,30 @@
             }
           }
         },
-        "isAdverseEventReported": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAdverseEventReported",
-          "required": false,
-          "typeClasses": []
-        },
         "lotNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "LotNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -512,7 +575,7 @@
     },
     "register-clinical-encounter": {
       "apiName": "register-clinical-encounter",
-      "description": "Create a new clinical encounter attestation with mandatory encryptedPayloadCid; rejects plaintext content fields per G2 privacy invariant.",
+      "description": "Creates a new clinical encounter attestation with encrypted PHI envelope and validation digest binding.",
       "displayName": "Register Clinical Encounter",
       "operations": [
         {
@@ -521,6 +584,24 @@
         }
       ],
       "parameters": {
+        "attestationConfirmed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AttestationConfirmed",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -602,15 +683,6 @@
             }
           }
         },
-        "facilityAttestationRef": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FacilityAttestationRef",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -646,21 +718,21 @@
             }
           }
         },
-        "isUrgent": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsUrgent",
-          "required": false,
-          "typeClasses": []
-        },
-        "providerAttestationRef": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderAttestationRef",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -688,7 +760,7 @@
     },
     "renew-facility-attestation": {
       "apiName": "renew-facility-attestation",
-      "description": "Re-validate and extend the expiry timestamp of a clinic facility attestation after compliance review.",
+      "description": "Renews a clinic facility standards attestation and resets the renewal-required flag.",
       "displayName": "Renew Facility Attestation",
       "operations": [
         {
@@ -697,30 +769,12 @@
         }
       ],
       "parameters": {
-        "attestationExpiry": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AttestationExpiry",
-          "required": false,
-          "typeClasses": []
-        },
-        "attestationTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AttestationTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "capacityTier": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CapacityTier",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -778,21 +832,21 @@
             }
           }
         },
-        "facilityAddress": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FacilityAddress",
-          "required": true,
-          "typeClasses": []
-        },
         "facilityName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "FacilityName",
+          "required": true,
+          "typeClasses": []
+        },
+        "facilityType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FacilityType",
           "required": true,
           "typeClasses": []
         },
@@ -831,13 +885,49 @@
             }
           }
         },
-        "isCompliant": {
+        "lastRenewalTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastRenewalTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "renewalRequired": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCompliant",
+          "displayName": "RenewalRequired",
           "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "standardsComplianceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StandardsComplianceScore",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -864,7 +954,7 @@
     },
     "suspend-provider-attestation": {
       "apiName": "suspend-provider-attestation",
-      "description": "Set isActive to false on a provider attestation, halting authorization for new clinical encounters.",
+      "description": "Suspends a provider credential with reason code and sets egress posture to false.",
       "displayName": "Suspend Provider Attestation",
       "operations": [
         {
@@ -873,12 +963,12 @@
         }
       ],
       "parameters": {
-        "attestationTimestamp": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AttestationTimestamp",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -888,6 +978,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "credentialStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CredentialStatus",
           "required": true,
           "typeClasses": []
         },
@@ -971,40 +1070,49 @@
             }
           }
         },
-        "isActive": {
+        "licenseExpiryTimestamp": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "LicenseExpiryTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "licenseNumber": {
+        "providerLicenseNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LicenseNumber",
+          "displayName": "ProviderLicenseNumber",
           "required": true,
           "typeClasses": []
         },
-        "providerName": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProviderName",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "scopeOfPractice": {
+        "suspensionReason": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScopeOfPractice",
-          "required": true,
+          "displayName": "SuspensionReason",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -1024,15 +1132,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "yearsOfService": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "YearsOfService",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.suspend-provider-attestation",
@@ -1041,117 +1140,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-iyashi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ChronicCareContinuityRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,11 +1251,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "encounterRecords",
+          "apiName": "chronicCareRecords",
           "cardinality": "MANY",
-          "displayName": "encounterRecords",
-          "linkTypeRid": "ri.ChronicCareContinuityRecord.chronic-care-encounters.ClinicalEncounterAttestation",
-          "objectTypeApiName": "ClinicalEncounterAttestation",
+          "displayName": "chronicCareRecords",
+          "linkTypeRid": "ri.ChronicCareContinuityRecord.chronic-care-managed-by-provider.ProviderAttestation",
+          "objectTypeApiName": "ProviderAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.iyashi-clinical-care-to-repository-anchor.ChronicCareContinuityRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.iyashi-clinical-care-to-canonical-parent.ChronicCareContinuityRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1172,7 +1281,7 @@
         "aliases": [],
         "apiName": "ChronicCareContinuityRecord",
         "datasources": [],
-        "description": "Encrypted PHI envelope maintaining longitudinal chronic-care continuity across encounters with mandatory encryptedPayloadCid.",
+        "description": "Longitudinal chronic disease management record with encrypted PHI envelope per G2 privacy invariant (ADR-2605181100).",
         "displayName": "Chronic Care Continuity Record",
         "icon": {
           "color": "#2D72D2",
@@ -1182,12 +1291,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chronicConditionCode": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChronicConditionCode",
-            "rid": "ri.ChronicCareContinuityRecord.chronicConditionCode",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ChronicCareContinuityRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "careConditionCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CareConditionCode",
+            "rid": "ri.ChronicCareContinuityRecord.careConditionCode",
             "status": {
               "type": "active"
             },
@@ -1290,24 +1411,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nextScheduledReview": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "NextScheduledReview",
-            "rid": "ri.ChronicCareContinuityRecord.nextScheduledReview",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ChronicCareContinuityRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewCount": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ChronicCareContinuityRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewFrequencyDays": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ReviewCount",
-            "rid": "ri.ChronicCareContinuityRecord.reviewCount",
+            "displayName": "ReviewFrequencyDays",
+            "rid": "ri.ChronicCareContinuityRecord.reviewFrequencyDays",
             "status": {
               "type": "active"
             },
@@ -1348,7 +1481,7 @@
     "ClinicFacilityAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1357,12 +1490,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "encounterRecords",
+          "apiName": "facility",
           "cardinality": "ONE",
-          "displayName": "encounterRecords",
+          "displayName": "facility",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ClinicalEncounterAttestation.encounter-at-facility.ClinicFacilityAttestation",
-          "objectTypeApiName": "ClinicalEncounterAttestation",
+          "linkTypeRid": "ri.PhlebotomyAttestation.phlebotomy-performed-at-facility.ClinicFacilityAttestation",
+          "objectTypeApiName": "PhlebotomyAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "accreditedProviders",
+          "cardinality": "MANY",
+          "displayName": "accreditedProviders",
+          "linkTypeRid": "ri.ClinicFacilityAttestation.facility-accredits-provider.ProviderAttestation",
+          "objectTypeApiName": "ProviderAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1370,7 +1511,7 @@
         "aliases": [],
         "apiName": "ClinicFacilityAttestation",
         "datasources": [],
-        "description": "Attestation record verifying that a community-clinic facility meets religious-corp clinical care standards.",
+        "description": "Facility standards attestation for community-clinic-model primary care sites.",
         "displayName": "Clinic Facility Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1380,36 +1521,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationExpiry": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AttestationExpiry",
-            "rid": "ri.ClinicFacilityAttestation.attestationExpiry",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "attestationTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.ClinicFacilityAttestation.attestationTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "capacityTier": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CapacityTier",
-            "rid": "ri.ClinicFacilityAttestation.capacityTier",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ClinicFacilityAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1464,24 +1581,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "facilityAddress": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FacilityAddress",
-            "rid": "ri.ClinicFacilityAttestation.facilityAddress",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "facilityName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "FacilityName",
             "rid": "ri.ClinicFacilityAttestation.facilityName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "facilityType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FacilityType",
+            "rid": "ri.ClinicFacilityAttestation.facilityType",
             "status": {
               "type": "active"
             },
@@ -1500,12 +1617,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompliant": {
+          "lastRenewalTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastRenewalTimestamp",
+            "rid": "ri.ClinicFacilityAttestation.lastRenewalTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ClinicFacilityAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renewalRequired": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCompliant",
-            "rid": "ri.ClinicFacilityAttestation.isCompliant",
+            "displayName": "RenewalRequired",
+            "rid": "ri.ClinicFacilityAttestation.renewalRequired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ClinicFacilityAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "standardsComplianceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StandardsComplianceScore",
+            "rid": "ri.ClinicFacilityAttestation.standardsComplianceScore",
             "status": {
               "type": "active"
             },
@@ -1546,7 +1711,7 @@
     "ClinicalEncounterAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1555,28 +1720,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "facilityAttestations",
+          "apiName": "encounters",
           "cardinality": "MANY",
-          "displayName": "facilityAttestations",
-          "linkTypeRid": "ri.ClinicalEncounterAttestation.encounter-at-facility.ClinicFacilityAttestation",
-          "objectTypeApiName": "ClinicFacilityAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "providerAttestations",
-          "cardinality": "MANY",
-          "displayName": "providerAttestations",
-          "linkTypeRid": "ri.ClinicalEncounterAttestation.encounter-by-provider.ProviderAttestation",
+          "displayName": "encounters",
+          "linkTypeRid": "ri.ClinicalEncounterAttestation.encounter-belongs-to-provider.ProviderAttestation",
           "objectTypeApiName": "ProviderAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "chronicCareRecords",
-          "cardinality": "ONE",
-          "displayName": "chronicCareRecords",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ChronicCareContinuityRecord.chronic-care-encounters.ClinicalEncounterAttestation",
-          "objectTypeApiName": "ChronicCareContinuityRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1584,7 +1732,7 @@
         "aliases": [],
         "apiName": "ClinicalEncounterAttestation",
         "datasources": [],
-        "description": "Encrypted PHI envelope recording a clinical encounter event with mandatory encryptedPayloadCid per G2 privacy invariant.",
+        "description": "Attestation record for a clinical encounter with encrypted PHI payload and provider linkage.",
         "displayName": "Clinical Encounter Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1594,6 +1742,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "attestationConfirmed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AttestationConfirmed",
+            "rid": "ri.ClinicalEncounterAttestation.attestationConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ClinicalEncounterAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1678,18 +1850,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "facilityAttestationRef": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FacilityAttestationRef",
-            "rid": "ri.ClinicalEncounterAttestation.facilityAttestationRef",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1702,24 +1862,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUrgent": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsUrgent",
-            "rid": "ri.ClinicalEncounterAttestation.isUrgent",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ClinicalEncounterAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerAttestationRef": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderAttestationRef",
-            "rid": "ri.ClinicalEncounterAttestation.providerAttestationRef",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ClinicalEncounterAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1760,7 +1920,7 @@
     "PhlebotomyAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1769,11 +1929,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "providerAttestations",
+          "apiName": "phlebotomyRecords",
           "cardinality": "MANY",
-          "displayName": "providerAttestations",
-          "linkTypeRid": "ri.PhlebotomyAttestation.phlebotomy-by-provider.ProviderAttestation",
-          "objectTypeApiName": "ProviderAttestation",
+          "displayName": "phlebotomyRecords",
+          "linkTypeRid": "ri.PhlebotomyAttestation.phlebotomy-performed-at-facility.ClinicFacilityAttestation",
+          "objectTypeApiName": "ClinicFacilityAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1781,7 +1941,7 @@
         "aliases": [],
         "apiName": "PhlebotomyAttestation",
         "datasources": [],
-        "description": "Record of blood draw or phlebotomy procedure linked to a clinical encounter and provider.",
+        "description": "Record of phlebotomy procedure with lab referral flagging capability.",
         "displayName": "Phlebotomy Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1791,36 +1951,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PhlebotomyAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "collectionTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CollectionTimestamp",
+            "rid": "ri.PhlebotomyAttestation.collectionTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.PhlebotomyAttestation.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "drawTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DrawTimestamp",
-            "rid": "ri.PhlebotomyAttestation.drawTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "drawType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DrawType",
-            "rid": "ri.PhlebotomyAttestation.drawType",
             "status": {
               "type": "active"
             },
@@ -1875,24 +2035,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isLabReferralSent": {
+          "labReferralFlagged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsLabReferralSent",
-            "rid": "ri.PhlebotomyAttestation.isLabReferralSent",
+            "displayName": "LabReferralFlagged",
+            "rid": "ri.PhlebotomyAttestation.labReferralFlagged",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "specimenContainerType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SpecimenContainerType",
-            "rid": "ri.PhlebotomyAttestation.specimenContainerType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PhlebotomyAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "referralDestination": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReferralDestination",
+            "rid": "ri.PhlebotomyAttestation.referralDestination",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PhlebotomyAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "specimenType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpecimenType",
+            "rid": "ri.PhlebotomyAttestation.specimenType",
             "status": {
               "type": "active"
             },
@@ -1922,18 +2118,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "volumeMl": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "VolumeMl",
-            "rid": "ri.PhlebotomyAttestation.volumeMl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.PhlebotomyAttestation",
@@ -1945,7 +2129,7 @@
     "ProviderAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1954,30 +2138,39 @@
       },
       "linkTypes": [
         {
-          "apiName": "encounterRecords",
+          "apiName": "provider",
           "cardinality": "ONE",
-          "displayName": "encounterRecords",
+          "displayName": "provider",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ClinicalEncounterAttestation.encounter-by-provider.ProviderAttestation",
+          "linkTypeRid": "ri.ClinicalEncounterAttestation.encounter-belongs-to-provider.ProviderAttestation",
           "objectTypeApiName": "ClinicalEncounterAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "vaccinationRecords",
+          "apiName": "providerRef2",
           "cardinality": "ONE",
-          "displayName": "vaccinationRecords",
+          "displayName": "providerRef2",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VaccinationAttestation.vaccination-by-provider.ProviderAttestation",
+          "linkTypeRid": "ri.ChronicCareContinuityRecord.chronic-care-managed-by-provider.ProviderAttestation",
+          "objectTypeApiName": "ChronicCareContinuityRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "providerRef3",
+          "cardinality": "ONE",
+          "displayName": "providerRef3",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VaccinationAttestation.vaccination-administered-by-provider.ProviderAttestation",
           "objectTypeApiName": "VaccinationAttestation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "phlebotomyRecords",
+          "apiName": "facility",
           "cardinality": "ONE",
-          "displayName": "phlebotomyRecords",
+          "displayName": "facility",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PhlebotomyAttestation.phlebotomy-by-provider.ProviderAttestation",
-          "objectTypeApiName": "PhlebotomyAttestation",
+          "linkTypeRid": "ri.ClinicFacilityAttestation.facility-accredits-provider.ProviderAttestation",
+          "objectTypeApiName": "ClinicFacilityAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1985,7 +2178,7 @@
         "aliases": [],
         "apiName": "ProviderAttestation",
         "datasources": [],
-        "description": "Lifecycle attestation for a clinical provider including credentials, scope of practice, and facility affiliations.",
+        "description": "Provider lifecycle attestation record tracking credentialing, suspension, and renewal status.",
         "displayName": "Provider Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1995,12 +2188,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.ProviderAttestation.attestationTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProviderAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2013,6 +2206,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ProviderAttestation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "credentialStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CredentialStatus",
+            "rid": "ri.ProviderAttestation.credentialStatus",
             "status": {
               "type": "active"
             },
@@ -2067,48 +2272,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "licenseExpiryTimestamp": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsActive",
-            "rid": "ri.ProviderAttestation.isActive",
+            "displayName": "LicenseExpiryTimestamp",
+            "rid": "ri.ProviderAttestation.licenseExpiryTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "licenseNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LicenseNumber",
-            "rid": "ri.ProviderAttestation.licenseNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProviderAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "providerName": {
+          "providerLicenseNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProviderName",
-            "rid": "ri.ProviderAttestation.providerName",
+            "displayName": "ProviderLicenseNumber",
+            "rid": "ri.ProviderAttestation.providerLicenseNumber",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scopeOfPractice": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScopeOfPractice",
-            "rid": "ri.ProviderAttestation.scopeOfPractice",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProviderAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suspensionReason": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SuspensionReason",
+            "rid": "ri.ProviderAttestation.suspensionReason",
             "status": {
               "type": "active"
             },
@@ -2138,18 +2355,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "yearsOfService": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "YearsOfService",
-            "rid": "ri.ProviderAttestation.yearsOfService",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ProviderAttestation",
@@ -2161,7 +2366,7 @@
     "VaccinationAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2170,10 +2375,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "providerAttestations",
+          "apiName": "vaccinations",
           "cardinality": "MANY",
-          "displayName": "providerAttestations",
-          "linkTypeRid": "ri.VaccinationAttestation.vaccination-by-provider.ProviderAttestation",
+          "displayName": "vaccinations",
+          "linkTypeRid": "ri.VaccinationAttestation.vaccination-administered-by-provider.ProviderAttestation",
           "objectTypeApiName": "ProviderAttestation",
           "status": "ACTIVE"
         }
@@ -2182,7 +2387,7 @@
         "aliases": [],
         "apiName": "VaccinationAttestation",
         "datasources": [],
-        "description": "Record of vaccination administered during a clinical encounter, linked to provider and facility attestations.",
+        "description": "Record of vaccination administration with lot tracking and provider attestation linkage.",
         "displayName": "Vaccination Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -2198,6 +2403,30 @@
             },
             "displayName": "AdministrationTimestamp",
             "rid": "ri.VaccinationAttestation.administrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "adverseEventReported": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AdverseEventReported",
+            "rid": "ri.VaccinationAttestation.adverseEventReported",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VaccinationAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2276,24 +2505,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAdverseEventReported": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAdverseEventReported",
-            "rid": "ri.VaccinationAttestation.isAdverseEventReported",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "lotNumber": {
             "dataType": {
               "type": "string"
             },
             "displayName": "LotNumber",
             "rid": "ri.VaccinationAttestation.lotNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VaccinationAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VaccinationAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2342,54 +2583,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "iyashiClinicalCareGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "iyashiClinicalCareGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.iyashi-clinical-care-to-repository-anchor.ChronicCareContinuityRecord",
+          "objectTypeApiName": "ChronicCareContinuityRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "iyashiClinicalCareDomainItems",
+          "cardinality": "MANY",
+          "displayName": "iyashiClinicalCareDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.iyashi-clinical-care-to-canonical-parent.ChronicCareContinuityRecord",
+          "objectTypeApiName": "ChronicCareContinuityRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiIyashi",
-    "description": "Non-profit religious-corp clinical care provider substrate covering community-clinic primary care, chronic followup, vaccination, phlebotomy, facility attestation, and provider lifecycle management.",
-    "displayName": "Iyashi Clinical Care Provider Ontology",
+    "description": "Non-profit religious-corp clinical care provider substrate ontology covering chronic care continuity, clinical encounters, vaccination, phlebotomy, provider lifecycle, and facility attestation with en",
+    "displayName": "Iyashi Clinical Care Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-iyashi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

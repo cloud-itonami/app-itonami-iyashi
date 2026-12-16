@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ClinicalEncounterAttestation } from './ClinicalEncounterAttestation.js';
+import type { ProviderAttestation } from './ProviderAttestation.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,7 +19,8 @@ import type {
 
 export namespace ChronicCareContinuityRecord {
   export type PropertyKeys =
-    | 'chronicConditionCode'
+    | 'canonicalTargetId'
+    | 'careConditionCode'
     | 'continuityStatus'
     | 'createdAt'
     | 'egressPermitted'
@@ -26,22 +29,31 @@ export namespace ChronicCareContinuityRecord {
     | 'executionMode'
     | 'governanceStatus'
     | 'lastReviewTimestamp'
-    | 'nextScheduledReview'
-    | 'reviewCount'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'reviewFrequencyDays'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly encounterRecords: ClinicalEncounterAttestation.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly chronicCareRecords: ProviderAttestation.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChronicConditionCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chronicConditionCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CareConditionCode'
+     */
+    readonly careConditionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +105,21 @@ export namespace ChronicCareContinuityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'NextScheduledReview'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nextScheduledReview: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly reviewCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewFrequencyDays'
+     */
+    readonly reviewFrequencyDays: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +162,7 @@ export interface ChronicCareContinuityRecord extends $ObjectTypeDefinition {
     strictProps: ChronicCareContinuityRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ChronicCareContinuityRecord';
-    description: 'Encrypted PHI envelope maintaining longitudinal chronic-care continuity across encounters with mandatory encryptedPayloadCid.';
+    description: 'Longitudinal chronic disease management record with encrypted PHI envelope per G2 privacy invariant (ADR-2605181100).';
     displayName: 'Chronic Care Continuity Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +171,15 @@ export interface ChronicCareContinuityRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      encounterRecords: $ObjectMetadata.Link<ClinicalEncounterAttestation, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      chronicCareRecords: $ObjectMetadata.Link<ProviderAttestation, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +188,15 @@ export interface ChronicCareContinuityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChronicConditionCode'
+       *   display name: 'CanonicalTargetId'
        */
-      chronicConditionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CareConditionCode'
+       */
+      careConditionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +248,21 @@ export interface ChronicCareContinuityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NextScheduledReview'
+       *   display name: 'OntologyVerificationState'
        */
-      nextScheduledReview: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      reviewCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewFrequencyDays'
+       */
+      reviewFrequencyDays: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

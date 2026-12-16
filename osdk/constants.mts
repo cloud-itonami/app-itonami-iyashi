@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-iyashi" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-iyashi-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.iyashiclinicalcare" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiIyashi" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Iyashi Clinical Care Provider Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Non-profit religious-corp clinical care provider substrate covering community-clinic primary care, chronic followup, vaccination, phlebotomy, facility attestation, and provider lifecycle management." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Iyashi Clinical Care Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Non-profit religious-corp clinical care provider substrate ontology covering chronic care continuity, clinical encounters, vaccination, phlebotomy, provider lifecycle, and facility attestation with en" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iyashiClinicalCareToRepositoryAnchor",
+    "fromObject": "ChronicCareContinuityRecord",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iyashiClinicalCareToCanonicalParent",
+    "fromObject": "ChronicCareContinuityRecord",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/iyashi-clinical-care-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,12 +39,12 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ClinicalEncounterAttestation": "entityId",
   "ChronicCareContinuityRecord": "entityId",
-  "ClinicFacilityAttestation": "entityId",
-  "ProviderAttestation": "entityId",
+  "ClinicalEncounterAttestation": "entityId",
   "VaccinationAttestation": "entityId",
-  "PhlebotomyAttestation": "entityId"
+  "PhlebotomyAttestation": "entityId",
+  "ProviderAttestation": "entityId",
+  "ClinicFacilityAttestation": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "register-clinical-encounter": {
@@ -33,20 +55,20 @@ export const ACTION_BINDINGS = {
     "objectType": "ChronicCareContinuityRecord",
     "primaryKey": "entityId"
   },
-  "renew-facility-attestation": {
-    "objectType": "ClinicFacilityAttestation",
-    "primaryKey": "entityId"
-  },
-  "suspend-provider-attestation": {
-    "objectType": "ProviderAttestation",
-    "primaryKey": "entityId"
-  },
   "record-vaccination-administration": {
     "objectType": "VaccinationAttestation",
     "primaryKey": "entityId"
   },
   "flag-phlebotomy-lab-referral": {
     "objectType": "PhlebotomyAttestation",
+    "primaryKey": "entityId"
+  },
+  "renew-facility-attestation": {
+    "objectType": "ClinicFacilityAttestation",
+    "primaryKey": "entityId"
+  },
+  "suspend-provider-attestation": {
+    "objectType": "ProviderAttestation",
     "primaryKey": "entityId"
   }
 } as const;
